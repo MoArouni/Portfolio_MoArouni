@@ -21,18 +21,20 @@
 }
 
 .about-card {
-    background: var(--gradient-card);
-    border-radius: var(--radius-md);
+    background: var(--gradient-glass);
+    border-radius: var(--radius-lg);
     padding: 2rem;
-    box-shadow: var(--shadow-small);
-    transition: transform var(--transition-medium), box-shadow var(--transition-medium);
-    border: 1px solid var(--border-color);
-    backdrop-filter: blur(5px);
+    box-shadow: none;
+    transition: all var(--transition-medium);
+    border: 1px solid rgba(var(--primary-rgb), 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 .about-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-medium);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(var(--primary-rgb), 0.1);
+    border-color: rgba(var(--primary-rgb), 0.2);
 }
 
 .card-heading {
@@ -41,9 +43,10 @@
 }
 
 .card-heading h3 {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     color: var(--primary);
     margin-bottom: 0;
+    font-weight: 600;
 }
 
 .card-heading::after {
@@ -51,10 +54,10 @@
     position: absolute;
     bottom: -5px;
     left: 0;
-    width: 50px;
-    height: 3px;
+    width: 30px;
+    height: 2px;
     background: var(--gradient-primary);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-pill);
 }
 
 .services-list {
@@ -99,16 +102,16 @@
 }
 
 .progress-bar {
-    height: 8px;
-    background-color: var(--bg-element);
-    border-radius: var(--radius-sm);
+    height: 4px;
+    background-color: rgba(var(--primary-rgb), 0.08);
+    border-radius: var(--radius-pill);
     overflow: hidden;
 }
 
 .progress {
     height: 100%;
     background: var(--gradient-primary);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-pill);
     animation: progressAnimation 1.5s ease-in-out;
 }
 

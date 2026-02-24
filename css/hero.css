@@ -333,11 +333,7 @@
     pointer-events: none;
 }
 
-/* Add subtle background to sections for better content visibility */
-section {
-    background-color: rgba(var(--bg-primary-rgb), 0.7) !important;
-    backdrop-filter: blur(3px);
-}
+/* Subtle section backgrounds for content visibility */
 
 /* Quote styling */
 .quote-container {
@@ -367,14 +363,14 @@ section {
 /* Combined hero-about section */
 .hero-about-section {
     min-height: 100vh;
-    height: 100vh; /* Set fixed height to ensure vertical centering */
+    height: 100vh;
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     width: 100%;
-    padding: 0 2rem;
+    padding: 8rem 2rem 2rem;
     overflow: hidden;
 }
 
@@ -384,9 +380,9 @@ section {
     justify-content: center;
     align-items: center;
     width: 90%;
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 0 auto;
-    gap: 3rem;
+    gap: 4rem;
     padding: 2rem;
     position: relative;
     z-index: 2;
@@ -406,27 +402,34 @@ section {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    max-width: 500px;
+    max-width: 520px;
 }
 
 /* Profile container */
 .profile-container {
-    width: 20rem;
-    height: auto;
+    width: 18rem;
+    height: 18rem;
     border-radius: 50%;
     overflow: hidden;
-    transition: transform 0.3s ease;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.2),
+                0 0 40px rgba(var(--primary-rgb), 0.15),
+                0 0 80px rgba(var(--primary-rgb), 0.05);
 }
 
 .profile-container:hover {
-    transform: scale(1.05);
+    transform: scale(1.03);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.3),
+                0 0 60px rgba(var(--primary-rgb), 0.25),
+                0 0 100px rgba(var(--primary-rgb), 0.1);
 }
 
 .profile-container img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Gradient text */
@@ -435,10 +438,11 @@ section {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    font-size: 3rem;
+    font-size: 2.8rem;
     text-align: center;
-    margin-bottom: 0.75rem;
-    letter-spacing: 0.6px;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+    font-weight: 700;
 }
 
 /* Description container */
@@ -451,33 +455,67 @@ section {
 }
 
 .hero-description {
-    font-size: 1.05rem;
-    color: var(--text-primary);
-    margin-bottom: 1.75rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.8;
     text-align: center;
+    max-width: 440px;
 }
 
 .hero-buttons {
     display: flex;
     gap: 1rem;
     justify-content: center;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-socials {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+}
+
+.hero-socials a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background: rgba(var(--primary-rgb), 0.06);
+    color: var(--text-secondary);
+    font-size: 1rem;
+    transition: all var(--transition-medium);
+    border: 1px solid rgba(var(--primary-rgb), 0.1);
+}
+
+.hero-socials a:hover {
+    background: var(--gradient-primary);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(var(--primary-rgb), 0.3);
+    border-color: transparent;
 }
 
 /* About card styling */
 .about-card {
-    padding: 1rem;
+    padding: 1.5rem;
     border-radius: var(--radius-lg);
-    background-color: inherit;
-    border: 2px dashed var(--primary);
-    transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+/* Remove the after pseudo-element from h3 */
+    background: var(--gradient-glass);
+    border: 1px solid rgba(var(--primary-rgb), 0.12);
+/* Hero section specific card styling */
+    transition: all var(--transition-medium);
     width: 100%;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 .about-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-medium);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(var(--primary-rgb), 0.12);
+    border-color: rgba(var(--primary-rgb), 0.25);
 }
 
 .card-heading {
@@ -486,27 +524,28 @@ section {
 }
 
 .card-heading h3 {
-    font-size: 1.3rem;
+    font-size: 1.15rem;
     color: var(--text-primary);
     position: relative;
     display: inline-block;
     margin-bottom: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
-/* Remove the after pseudo-element from h3 */
 .card-heading h3:after {
     content: none;
 }
 
-/* Hero section specific card styling */
 .hero-about-right .card-heading::after {
     content: '';
     position: absolute;
     bottom: -5px;
     left: 0;
-    width: 40px;
-    height: 3px;
-    background-color: var(--primary);
+    width: 30px;
+    height: 2px;
+    background: var(--gradient-primary);
     border-radius: var(--radius-pill);
 }
 
@@ -514,46 +553,62 @@ section {
 .languages-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+    gap: 0.8rem;
 }
 
 .language {
     display: flex;
     flex-direction: column;
+    gap: 0.25rem;
 }
 
 .language span {
     font-size: 0.8rem;
     color: var(--text-primary);
+    font-weight: 500;
 }
 
 .progress-bar {
+
     width: 100%;
-    height: 4px;
-    background-color: rgba(110, 0, 255, 0.1);
+    height: 3px;
+    background-color: rgba(var(--primary-rgb), 0.1);
     border-radius: var(--radius-pill);
+    overflow: hidden;
 }
 
 .progress {
     height: 100%;
-    background-color: var(--primary);
+    background: var(--gradient-primary);
     border-radius: var(--radius-pill);
+    position: relative;
+}
+
+.progress::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--secondary);
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(var(--secondary-rgb), 0.5);
 }
 
 /* Service icon styling */
 .service-icon {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--primary), #8a2be2);
-    color: white;
-    border-radius: var(--radius-round);
+    background: rgba(var(--primary-rgb), 0.12);
+    color: var(--primary-light);
+    border-radius: var(--radius-md);
     margin-right: 0.8rem;
-    font-size: 0.9rem;
-    box-shadow: 0 4px 14px rgba(110, 0, 255, 0.35);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
 }
 
 /* Services list styling */
@@ -562,19 +617,28 @@ section {
     margin: 0;
     padding: 0;
     gap: 0;
-
 }
 
 .services-list li {
     display: flex;
     align-items: center;
-    margin-bottom: 0.5rem;
-    transition: transform 0.3s ease;
-    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
 }
 
 .services-list li:hover {
-    transform: translateX(5px) scale(1.01);
+    transform: translateX(4px);
+    background: rgba(var(--primary-rgb), 0.05);
+    color: var(--text-primary);
+}
+
+.services-list li:hover .service-icon {
+    background: var(--gradient-primary);
+    color: white;
 }
 
 /* Add CSS for the colored dots */

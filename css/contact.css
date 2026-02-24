@@ -1,6 +1,10 @@
-/* Contact Section */
+/* Background color for contact section */
 .contact-section {
     background-color: var(--bg-secondary);
+}
+
+/* Contact Section */
+.contact-section {
     padding: var(--spacing-xl) 0;
     position: relative;
 }
@@ -151,21 +155,23 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.9rem 2rem;
-    font-size: 1.05rem;
-    font-weight: 500;
+    padding: 0.9rem 2.5rem;
+    font-size: 1rem;
+    font-weight: 600;
     overflow: hidden;
     position: relative;
-    background-color: var(--primary);
+    background: var(--gradient-primary);
     color: white;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-pill);
     border: none;
     cursor: pointer;
-    transition: background-color var(--transition-fast);
+    transition: all var(--transition-medium);
+    box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.3);
 }
 
 .submit-btn:hover {
-    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(var(--primary-rgb), 0.4);
 }
 
 .submit-btn i {

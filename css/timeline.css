@@ -17,14 +17,14 @@
     top: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 4px;
+    width: 2px;
     height: 100%;
-    background: var(--gradient-primary);
+    background: linear-gradient(to bottom, var(--primary), var(--secondary), transparent);
 }
 
 .timeline-item {
     position: relative;
-    margin-bottom: 4rem;
+    margin-bottom: 3.5rem;
     width: 100%;
 }
 
@@ -33,28 +33,30 @@
     top: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 50px;
-    height: 50px;
-    background-color: var(--primary);
+    width: 44px;
+    height: 44px;
+    background: var(--gradient-primary);
     border-radius: var(--radius-round);
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
     z-index: 1;
-    box-shadow: var(--shadow-neon);
+    box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.3);
+    font-size: 0.9rem;
 }
 
 .timeline-content {
     position: relative;
     width: 45%;
-    padding: 2rem;
-    background: var(--gradient-card);
-    border-radius: var(--radius-md);
+    padding: 1.8rem;
+    background: var(--gradient-glass);
+    border-radius: var(--radius-lg);
     box-shadow: var(--shadow-small);
-    transition: transform var(--transition-medium);
-    border: 1px solid var(--border-color);
-    backdrop-filter: blur(5px);
+    transition: all var(--transition-medium);
+    border: 1px solid rgba(var(--primary-rgb), 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 .timeline-item:nth-child(odd) .timeline-content {
@@ -68,24 +70,31 @@
 .timeline-content::before {
     content: '';
     position: absolute;
-    top: 20px;
-    width: 20px;
-    height: 20px;
-    background-color: var(--bg-secondary);
+    top: 22px;
+    width: 16px;
+    height: 16px;
+    background: rgba(var(--primary-rgb), 0.04);
+    border: 1px solid rgba(var(--primary-rgb), 0.08);
     transform: rotate(45deg);
+    backdrop-filter: blur(10px);
 }
 
 .timeline-item:nth-child(odd) .timeline-content::before {
-    left: -10px;
+    left: -8px;
+    border-right: none;
+    border-top: none;
 }
 
 .timeline-item:nth-child(even) .timeline-content::before {
-    right: -10px;
+    right: -8px;
+    border-left: none;
+    border-bottom: none;
 }
 
 .timeline-content:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-medium);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(var(--primary-rgb), 0.1);
+    border-color: rgba(var(--primary-rgb), 0.2);
 }
 
 .timeline-img {
@@ -109,18 +118,32 @@
 
 .timeline-content h3 {
     margin-bottom: var(--spacing-sm);
-    color: var(--primary);
+    color: var(--text-primary);
     font-family: var(--font-secondary);
-    letter-spacing: 0.5px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.timeline-content h3 a {
+    color: var(--primary-light);
+    transition: color var(--transition-fast);
+}
+
+.timeline-content h3 a:hover {
+    color: var(--secondary);
 }
 
 .timeline-date {
     display: inline-block;
-    padding: 0.3rem 0.8rem;
-    background-color: var(--bg-element);
-    border-radius: var(--radius-sm);
-    font-size: 0.9rem;
+    padding: 0.3rem 0.9rem;
+    background: rgba(var(--primary-rgb), 0.08);
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
     margin-bottom: var(--spacing-md);
+    color: var(--primary-light);
+    font-weight: 500;
+    border: 1px solid rgba(var(--primary-rgb), 0.12);
 }
 
 .timeline-description {
@@ -170,20 +193,23 @@
 }
 
 .timeline-toggle {
-    padding: 0.5rem 1rem;
-    background-color: var(--bg-element);
-    color: var(--text-primary);
-    border-radius: var(--radius-sm);
+    padding: 0.4rem 1rem;
+    background: rgba(var(--primary-rgb), 0.08);
+    color: var(--primary-light);
+    border-radius: var(--radius-pill);
     margin-top: var(--spacing-md);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 500;
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition: all var(--transition-medium);
+    border: 1px solid rgba(var(--primary-rgb), 0.15);
 }
 
 .timeline-toggle:hover {
-    background-color: var(--primary);
+    background: var(--gradient-primary);
     color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.3);
 }
 
 /* Responsive */
