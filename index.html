@@ -270,11 +270,67 @@
       <div class="projects-filter">
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="web">Web Development</button>
+        <button class="filter-btn" data-filter="mobile">Mobile</button>
+        <button class="filter-btn" data-filter="ai">AI &amp; Backend</button>
         <button class="filter-btn" data-filter="game">Game Development</button>
         <button class="filter-btn" data-filter="data">Data Analysis</button>
       </div>
 
       <div class="projects-grid">
+        <!-- Carly AI (Shopify Sales Assistant) -->
+        <div class="project-card" data-category="web data ai">
+          <div class="project-img project-img--placeholder project-img--carly" role="img" aria-label="Carly AI — placeholder graphic">
+            <div class="project-placeholder-inner">
+              <i class="fas fa-robot project-placeholder-icon" aria-hidden="true"></i>
+              <span class="project-placeholder-title">Carly AI</span>
+              <span class="project-placeholder-sub">Shopify · RAG · pgvector</span>
+            </div>
+            <div class="project-overlay">
+              <div class="project-links">
+                <a href="#" class="project-details-btn" title="Project details"><i class="fas fa-info-circle"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">Carly AI (Shopify Sales Assistant)</h3>
+            <p class="project-category">May 2026 – June 2026</p>
+            <div class="project-description">
+              <ul>
+                <li>Designing a tenant-isolated RAG system with per-store embeddings, pgvector-based semantic search, and secure data separation across multiple Shopify shops.</li>
+                <li>Building a backend AI pipeline using FastAPI, async SQLAlchemy, and PostgreSQL, including embedding generation, retrieval workflows, and re-indexing jobs via background workers.</li>
+                <li>Integrating Shopify Admin GraphQL API and webhooks for real-time catalog ingestion, syncing product data into the retrieval system with OAuth-secured access.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- SquadFill Mobile App -->
+        <div class="project-card" data-category="web mobile">
+          <div class="project-img project-img--placeholder project-img--squadfill" role="img" aria-label="SquadFill — placeholder graphic">
+            <div class="project-placeholder-inner">
+              <i class="fas fa-users project-placeholder-icon" aria-hidden="true"></i>
+              <span class="project-placeholder-title">SquadFill</span>
+              <span class="project-placeholder-sub">React Native · Node · PostgreSQL</span>
+            </div>
+            <div class="project-overlay">
+              <div class="project-links">
+                <a href="#" class="project-details-btn" title="Project details"><i class="fas fa-info-circle"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">SquadFill Mobile App</h3>
+            <p class="project-category">February 2026 – April 2026 · Uni group project</p>
+            <div class="project-description">
+              <ul>
+                <li>Built end-to-end authentication and account system: login, profile management, avatar upload, account deletion, and a 3-step registration flow using SMTP (Nodemailer), bcrypt hashing, and JWT session validation with token versioning.</li>
+                <li>Contributed to the backend with 27 REST API endpoints across auth, sports, and session domains, including 21 JWT-protected routes and 4 admin-only routes, supporting core application functionality and business logic.</li>
+                <li>Designed system architecture, selected the tech stack, and led environment setup using Node.js, React Native, PostgreSQL (Docker, Expo)—contributing to a Best Prototype award in the cohort.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
         <!-- Tetris Project -->
         <div class="project-card" data-category="game">
           <div class="project-img">
@@ -321,7 +377,7 @@
             <img src="images/about/projects/mylogo.png" alt="Data-tools" />
             <div class="project-overlay">
               <div class="project-links">
-                <a href="https://mometrix.co.uk" target="_blank"><i class="fas fa-link"></i></a>
+                <a href="https://github.com/MoArouni/MoMetriX-DataHub" target="_blank" rel="noopener" title="Source on GitHub"><i class="fab fa-github"></i></a>
                 <a href="#" class="project-details-btn"><i class="fas fa-info-circle"></i></a>
               </div>
             </div>
@@ -331,7 +387,9 @@
             <p class="project-category">December 2024 – Present</p>
             <div class="project-description">
               <p>SaaS sales-tracking platform built with Flask and PostgreSQL: RBAC, JWT, automated workflows (password resets, email verification, moderator invites), and 5+ dashboards for product, category, and store performance. Designed to replace spreadsheets and give teams 3× faster data entry and clear, data-driven insights.</p>
-              <a href="https://mometrix.co.uk" target="_blank" rel="noopener" style="color:#6e00ff;font-weight:500;">Visit mometrix.co.uk</a>
+              <a href="https://github.com/MoArouni/MoMetriX-DataHub" target="_blank" rel="noopener" style="color:#6e00ff;font-weight:500;">View on GitHub</a>
+              <span style="color:var(--text-secondary); margin:0 0.35rem;">·</span>
+              <a href="https://mometrix.co.uk" target="_blank" rel="noopener" style="color:#6e00ff;font-weight:500;">Live: mometrix.co.uk</a>
             </div>
           </div>
         </div>
@@ -424,7 +482,7 @@
               </div>
               <div class="skill-item">
                 <div class="skill-top">
-                  <span style="font-size:1.2em;">🛠️</span>
+                  <span style="font-size:1.2em;">🧠</span>
                   <span class="dot blue"></span>
                 </div>
                 <h3>JavaScript</h3>
@@ -441,12 +499,12 @@
                 </div>
               </div>
               <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div>
+                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
                 <h3>React.js</h3>
                 <div class="skill-bottom"><i class="fab fa-react"></i></div>
               </div>
               <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot green"></span></div>
+                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
                 <h3>React Native</h3>
                 <div class="skill-bottom"><i class="fab fa-react"></i></div>
               </div>
@@ -477,7 +535,7 @@
                 <div class="skill-bottom"><i class="fab fa-php"></i></div>
               </div>
               <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div>
+                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
                 <h3>Express.js</h3>
                 <div class="skill-bottom"><i class="fab fa-node-js"></i></div>
               </div>
@@ -489,6 +547,21 @@
               <div class="skill-item">
                 <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
                 <h3>SQL</h3>
+                <div class="skill-bottom"><i class="fas fa-database"></i></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
+                <h3>Object-Oriented Programming</h3>
+                <div class="skill-bottom"><i class="fas fa-cube"></i></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
+                <h3>Data Structures &amp; Algorithms</h3>
+                <div class="skill-bottom"><i class="fas fa-project-diagram"></i></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
+                <h3>Database Management</h3>
                 <div class="skill-bottom"><i class="fas fa-database"></i></div>
               </div>
             </div>
@@ -503,12 +576,17 @@
                 <div class="skill-bottom"><i class="fab fa-python"></i></div>
               </div>
               <div class="skill-item">
+                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
+                <h3>FastAPI</h3>
+                <div class="skill-bottom"><i class="fab fa-python"></i></div>
+              </div>
+              <div class="skill-item">
                 <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot green"></span></div>
                 <h3>Django</h3>
                 <div class="skill-bottom"><i class="fab fa-python"></i></div>
               </div>
               <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div>
+                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
                 <h3>SQLAlchemy</h3>
                 <div class="skill-bottom"><i class="fas fa-database"></i></div>
               </div>
@@ -568,14 +646,20 @@
           <!-- Tools & Platforms Tab -->
           <div class="tab-panel" id="tools-tab">
             <div class="skills-grid">
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Git / Version Control</h3><div class="skill-bottom"><i class="fab fa-git-alt"></i></div></div>
+              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Git / Version Control</h3><div class="skill-bottom"><i class="fab fa-git-alt"></i></div></div>
+              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Docker</h3><div class="skill-bottom"><i class="fab fa-docker"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>PostgreSQL</h3><div class="skill-bottom"><i class="fas fa-database"></i></div></div>
+              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>pgvector</h3><div class="skill-bottom"><i class="fas fa-vector-square"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>PGadmin</h3><div class="skill-bottom"><i class="fas fa-database"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>MySQL</h3><div class="skill-bottom"><i class="fas fa-database"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>phpMyAdmin</h3><div class="skill-bottom"><i class="fas fa-database"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Oracle DB</h3><div class="skill-bottom"><i class="fas fa-database"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>JWT</h3><div class="skill-bottom"><i class="fas fa-lock"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>OAuth2</h3><div class="skill-bottom"><i class="fas fa-user-shield"></i></div></div>
+              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Shopify Admin GraphQL</h3><div class="skill-bottom"><i class="fas fa-shopping-bag"></i></div></div>
+              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Webhooks</h3><div class="skill-bottom"><i class="fas fa-bolt"></i></div></div>
+              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>LLM APIs</h3><div class="skill-bottom"><i class="fas fa-robot"></i></div></div>
+              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot green"></span></div><h3>Mailgun API</h3><div class="skill-bottom"><i class="fas fa-envelope"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>RESTful APIs / JSON</h3><div class="skill-bottom"><i class="fas fa-code"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Render</h3><div class="skill-bottom"><i class="fas fa-server"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Railway</h3><div class="skill-bottom"><i class="fas fa-train"></i></div></div>
@@ -598,10 +682,11 @@
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Problem Solving</h3><div class="skill-bottom"><i class="fas fa-puzzle-piece"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Critical Thinking</h3><div class="skill-bottom"><i class="fas fa-brain"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Time Management</h3><div class="skill-bottom"><i class="fas fa-clock"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Leadership</h3><div class="skill-bottom"><i class="fas fa-users"></i></div></div>
+              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Leadership</h3><div class="skill-bottom"><i class="fas fa-users"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Teamwork</h3><div class="skill-bottom"><i class="fas fa-user-friends"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Communication</h3><div class="skill-bottom"><i class="fas fa-comments"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot green"></span></div><h3>Adaptability</h3><div class="skill-bottom"><i class="fas fa-sync-alt"></i></div></div>
+              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Adaptability</h3><div class="skill-bottom"><i class="fas fa-sync-alt"></i></div></div>
+              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Teaching &amp; Mentoring</h3><div class="skill-bottom"><i class="fas fa-chalkboard-teacher"></i></div></div>
               <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Accountability</h3><div class="skill-bottom"><i class="fas fa-tasks"></i></div></div>
             </div>
           </div>
@@ -664,6 +749,29 @@
                 <span class="card-badge">AI</span>
                 <span class="card-badge">Machine Learning</span>
                 <span class="card-badge">August 2023</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front cert-fa-front">
+              <div class="cert-fa-front-inner">
+                <i class="fas fa-certificate cert-fa-icon" aria-hidden="true"></i>
+                <p class="cert-fa-kicker">The FA</p>
+                <h4 class="cert-fa-heading">Introduction to Football Coaching</h4>
+                <p class="cert-fa-hint">Hover to read more</p>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3>Introduction to Football Coaching (FA)</h3>
+              <p>I have been coaching football, developing leadership, communication, and teaching skills—helping children grow as footballers while also nurturing transferable habits such as listening, concentration, and discipline.</p>
+              <p><a href="images/about/work/CoachingFootballLevel1.pdf" target="_blank" rel="noopener" class="cert-pdf-link">Open certificate (PDF)</a></p>
+              <div class="card-details">
+                <span class="card-badge">The FA</span>
+                <span class="card-badge">Coaching</span>
+                <span class="card-badge">Youth development</span>
               </div>
             </div>
           </div>
