@@ -80,6 +80,10 @@
     transform: scale(1.05);
 }
 
+.project-card.active .project-img--placeholder .project-placeholder-inner {
+    transform: scale(1.04);
+}
+
 .project-card.active .project-overlay {
     opacity: 1;
 }
@@ -102,12 +106,81 @@
     transition: transform var(--transition-medium);
 }
 
+/* No screenshot yet: gradient + icon tile (Carly AI, SquadFill, etc.) */
+.project-img--placeholder {
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+    border-bottom: 1px solid rgba(var(--primary-rgb), 0.12);
+}
+
+.project-placeholder-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 1.25rem;
+    text-align: center;
+    transition: transform var(--transition-medium);
+}
+
+.project-img--carly .project-placeholder-inner {
+    background: linear-gradient(
+        135deg,
+        rgba(149, 191, 71, 0.22) 0%,
+        rgba(var(--primary-rgb), 0.18) 45%,
+        rgba(15, 23, 42, 0.85) 100%
+    );
+}
+
+.project-img--squadfill .project-placeholder-inner {
+    background: linear-gradient(
+        135deg,
+        rgba(var(--primary-rgb), 0.25) 0%,
+        rgba(59, 130, 246, 0.2) 50%,
+        rgba(15, 23, 42, 0.88) 100%
+    );
+}
+
+.project-placeholder-icon {
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+    margin-bottom: 0.15rem;
+}
+
+.project-placeholder-title {
+    font-family: var(--font-accent, 'Montserrat', sans-serif);
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+    color: #fff;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+}
+
+.project-placeholder-sub {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    max-width: 14rem;
+    line-height: 1.35;
+}
+
+.project-card:hover .project-img--placeholder .project-placeholder-inner {
+    transform: scale(1.02);
+}
+
 .project-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
+    z-index: 2;
     background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
     opacity: 0;
     transition: opacity var(--transition-medium);
