@@ -1,1213 +1,512 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mohamed Kourani's Portfolio Website">
-    <meta name="keywords" content="portfolio, programming, web development, developer">
-    <meta name="author" content="Mohamed Kourani">
-    
-    <title>Mohamad Arouni | Portfolio</title>
-    
-    <!-- CSS Stylesheets -->
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/hero.css">
-    <link rel="stylesheet" href="css/about.css">
-    <link rel="stylesheet" href="css/skills.css">
-    <link rel="stylesheet" href="css/timeline.css">
-    <link rel="stylesheet" href="css/projects.css">
-    <link rel="stylesheet" href="css/contact.css">
-    <link rel="stylesheet" href="css/flip-cards.css">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mohamad Arouni — Founding Engineer and final-year Computer Science student at Queen Mary University of London. Backend, full-stack and applied ML.">
+  <meta name="author" content="Mohamad Arouni">
+  <title>Mohamad Arouni | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-  <div class="cursor"></div>
-  <div class="cursor-follower"></div>
+  <script>
+    // Apply the saved theme before paint (dark is the default)
+    if (localStorage.getItem('darkMode') === 'disabled') document.body.classList.add('light-mode');
+  </script>
 
-  <!-- Particles container for the entire page -->
-  <div id="particles-js"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
 
-  <!-- Header / Navigation (anchors only; no external pages) -->
-  <header>
-    <div class="logo">
-      <a href="#top">
-        <img src="images/about/me/mylogo.png" alt="MA Logo" />
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="Back to top">
+        <img src="images/about/me/mylogo.png" alt="MA" />
       </a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle light/dark mode">
+          <i class="fas fa-sun icon-sun"></i>
+          <i class="fas fa-moon icon-moon"></i>
+        </button>
+        <button class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
 
-    <nav>
-      <ul class="nav-links">
-        <li><a href="#education" class="nav-link" data-text="Education & Experience">Education & Experience</a></li>
-        <li><a href="#skills" class="nav-link" data-text="Skills">Skills</a></li>
-        <li><a href="#contact" class="nav-link" data-text="Contact">Contact</a></li>
-      </ul>
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
     </nav>
-
-    <div class="theme-switch">
-      <button id="dark-mode-toggle" aria-label="Toggle dark/light mode">
-        <i class="fas fa-sun sun"></i>
-        <i class="fas fa-moon moon"></i>
-      </button>
-    </div>
-
-    <div class="menu-btn">
-      <div class="menu-btn__burger"></div>
-    </div>
-
-    <div class="mobile-nav">
-      <ul>
-        <li><a href="#hero-about">Home</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
   </header>
-
-  <div class="page-transition"></div>
 
   <main id="top">
 
-    <!-- Combined Hero & About Section -->
-    <section id="hero-about" class="hero-about-section">
-      <!-- Quote at the top -->
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <p class="eyebrow"><span class="pulse"></span> Software Engineer · London, UK</p>
+          <h1 class="hero-name">Mohamad<br>Arouni</h1>
+          <p class="hero-role">Founding Engineer · Final-year CS @ Queen Mary University of London</p>
+          <p class="hero-lead">Data Science · AI · Software.</p>
 
-      <!-- Main Content -->
-      <div class="hero-about-container">
-        <!-- Left Side: Name, Profile, Description and Buttons -->
-        <div class="hero-about-left">
-          <!-- Profile Image -->
-          <div class="profile-container">
-            <img src="images/about/me/me.png" alt="Mohamad Arouni" />
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-solid">View projects <i class="fas fa-arrow-right"></i></a>
+            <a href="#contact" class="btn btn-ghost">Get in touch</a>
           </div>
 
-    
-          <h2 class="gradient-text">Mohamad Arouni</h2>
-          <!-- Description & Buttons -->
-          <div class="hero-description-container">
-            <p class="hero-description">Penultimate-year Computer Science student building full-stack applications with a focus on backend development.</p>
-
-            <div class="hero-buttons">
-              <a href="#projects" class="btn btn-secondary">View Projects</a>
-            </div>
-          </div>
-          
-        </div>
-
-        <!-- Right Side with Services and Languages stacked -->
-        <div class="hero-about-right">
-          <!-- Services Card -->
-          <div class="about-card">
-            <div class="card-heading">
-              <h3>Services</h3>
-            </div>
-            <ul class="services-list">
-              <li><span class="service-icon"><i class="fas fa-code"></i></span> Full-Stack Engineering</li>
-              <li><span class="service-icon"><i class="fas fa-server"></i></span> Backend Development</li>
-              <li><span class="service-icon"><i class="fas fa-mobile"></i></span> Mobile Development</li>
-            </ul>
-          </div>
-
-          <!-- Languages Card -->
-          <div class="about-card">
-            <div class="card-heading">
-              <h3>Languages</h3>
-            </div>
-            <div class="languages-container">
-              <div class="language">
-                <span>English</span>
-                <div class="progress-bar">
-                  <div class="progress" style="width: 100%"></div>
-                </div>
-              </div>
-              <div class="language">
-                <span>French</span>
-                <div class="progress-bar">
-                  <div class="progress" style="width: 100%"></div>
-                </div>
-              </div>
-              <div class="language">
-                <span>Arabic</span>
-                <div class="progress-bar">
-                  <div class="progress" style="width: 100%"></div>
-                </div>
-              </div>
-              <div class="language">
-                <span>Spanish</span>
-                <div class="progress-bar">
-                  <div class="progress" style="width: 60%"></div>
-                </div>
-              </div>
-            </div>
+          <div class="hero-socials">
+            <a href="https://www.linkedin.com/in/mohamad-arouni/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/MoArouni" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="mailto:mohamadarouni5@gmail.com" aria-label="Email"><i class="far fa-envelope"></i></a>
           </div>
         </div>
+
+        <div class="hero-photo reveal">
+          <div class="photo-frame">
+            <img src="images/about/me/me.jpg" alt="Portrait of Mohamad Arouni" />
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+          </div>
+          <p class="photo-caption">BSc Computer Science · Class of 2027</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="facts reveal">
+          <div class="fact">
+            <dt>Currently</dt>
+            <dd>Founding Engineer<span>SportsTech stealth startup</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Previously</dt>
+            <dd>Forward Deployed Engineer<span>Siren Analytics</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Education</dt>
+            <dd>First Class (80%)<span>Queen Mary University of London</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Languages</dt>
+            <dd>EN · FR · AR · ES<span>Fluent ×3, proficient Spanish</span></dd>
+          </div>
+        </dl>
       </div>
     </section>
 
+    <!-- Experience -->
+    <section id="experience" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-index">01</span>
+          <h2>Experience</h2>
+        </header>
 
-    <!-- Education Section -->
-    <section id="education" class="education-section">
-      <div class="section-header">
-        <h2 class="section-title">Education & Experience</h2>
-        <div class="section-underline"></div>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-icon">
-            <i class="fas fa-graduation-cap"></i>
-          </div>
-          <div class="timeline-content">
-            <div class="timeline-img">
-              <img src="images/about/work/university.png" alt="Queen Mary University" />
+        <div class="entries">
+          <article class="entry reveal">
+            <div class="entry-meta">
+              <span class="entry-date">Dec 2025 — Present</span>
+              <span class="entry-place">London, UK</span>
             </div>
-            <h3>Queen Mary University of London</h3>
-            <span class="timeline-date">September 2024 – June 2028 (Expected) • UK, London</span>
-            <div class="timeline-description">
-              <p><strong>B.S in Computer Science with Industrial Placement</strong> <br> Expected Graduation: June 2028</p>
-              <p>Grade: 83% (Expected First Class)</p>
-              <div class="timeline-details">
-                <h4>Relevant Coursework:</h4>
+            <div class="entry-body">
+              <h3>Founding Engineer</h3>
+              <p class="entry-org">SportsTech Stealth Startup</p>
+              <ul>
+                <li>Architected event-driven backend services using Node.js, TypeScript, Express.js and PostgreSQL (Prisma ORM) to manage real-time state updates and concurrent user activity.</li>
+                <li>Implemented low-latency bi-directional messaging via Socket.io, securing REST endpoints and WebSocket channels with an OAuth2 access-control framework to serve a React Native client.</li>
+              </ul>
+              <div class="tags">
+                <span>Node.js</span><span>TypeScript</span><span>PostgreSQL</span><span>Prisma</span><span>Socket.io</span><span>OAuth2</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="entry reveal">
+            <div class="entry-meta">
+              <span class="entry-date">Jun 2026 — Sep 2026</span>
+              <span class="entry-place">Youth 4 Governance</span>
+            </div>
+            <div class="entry-body">
+              <h3>Forward Deployed Engineer</h3>
+              <p class="entry-org">Siren Analytics</p>
+              <ul>
+                <li>Delivered a government digital licensing platform as part of a 6-person team, digitising 5 licensing workflows across 18 application types and supporting the management of ~25,000 unlicensed establishments and ~3,000 existing licences.</li>
+              </ul>
+              <div class="entry-more" id="more-siren">
                 <ul>
-                  <li>Software Engineering</li>
-                  <li>Algorithms and Data Structures</li>
-                  <li>Operating Systems</li>
-                  <li>Object-Oriented Programming</li>
-                  <li>Database Systems</li>
-                  <li>Web Programming</li>
-                  <li>Probability and Matrices</li>
-                  <li>Computer Systems and Networks</li>
-                  <li>IP &amp; Applications</li>
-                  <li>System Architecture</li>
-                  <li>Graphical User Interfaces</li>
+                  <li>Engineered a JSON-driven form engine with a tree-structured builder, conditional visibility, cross-field validation, autofill and drag-and-drop reordering, letting non-technical Ministry staff manage applications without code changes.</li>
+                  <li>Automated submission and review workflows through a robust backend architecture, reducing processing times from 15+ years to a matter of weeks.</li>
                 </ul>
               </div>
+              <button class="entry-toggle" aria-expanded="false" aria-controls="more-siren">Read more</button>
             </div>
-            <button class="timeline-toggle">Read More</button>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-icon">
-            <i class="fas fa-briefcase"></i>
-          </div>
-          <div class="timeline-content">
-            <h3>Software Engineer — Stealth Startup</h3>
-            <span class="timeline-date">October 2025 – Present</span>
-            <div class="timeline-description">
-              <p>Real-time platform built with Node.js, TypeScript, Express, PostgreSQL (Prisma ORM), and Socket.io—focused on scalability and maintainable, version-controlled code. Secure auth with OAuth2 and JWT across REST and WebSocket APIs; native iOS modules for QR scanning and live streaming, bridged to a React Native app via Expo Router for smooth cross-platform navigation.</p>
-            </div>
-            <button class="timeline-toggle">Read More</button>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-icon">
-            <i class="fas fa-briefcase"></i>
-          </div>
-          <div class="timeline-content">
-            <h3>Full-Stack Engineer (Self-Employed) — <a href="https://mometrix.co.uk" target="_blank" rel="noopener">MoMetriX DataHub</a></h3>
-            <span class="timeline-date">December 2024 – December 2025</span>
-            <div class="timeline-description">
-              <p>MoMetriX DataHub is a SaaS sales-tracking platform (Flask + PostgreSQL) with role-based access, automated workflows (password resets, email verification, moderator invites), and 5+ analytics dashboards. Designed to replace spreadsheets and give teams clear, data-driven insights—resulting in 3× faster data entry for employees. Built with modular blueprints and models, and isolated data environments for 3+ permission levels.</p>
-              <a href="https://mometrix.co.uk" target="_blank" rel="noopener" style="color:#6e00ff;font-weight:500;">Visit mometrix.co.uk</a>
-            </div>
-            <button class="timeline-toggle">Read More</button>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-icon">
-            <i class="fas fa-briefcase"></i>
-          </div>
-          <div class="timeline-content">
-            <h3>Web Developer — Sarasbeads & Jewellery</h3>
-            <span class="timeline-date">January 2025 – June 2025</span>
-            <div class="timeline-description">
-              <p>Full redesign of their Shopify store: 15+ page templates, improved SEO (87% → 92%), and a fully responsive layout. Sessions went up 80% and mobile performance improved by 50% through layout and header/footer optimizations.</p>
-            </div>
-            <button class="timeline-toggle">Read More</button>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-icon">
-            <i class="fas fa-school"></i>
-          </div>
-          <div class="timeline-content">
-            <div class="timeline-img">
-              <img src="images/about/work/school.webp" alt="Lycée International" />
-            </div>
-            <h3>Lycée International De Londres Winston Churchill</h3>
-            <span class="timeline-date">UK, London - 2024</span>
-            <div class="timeline-description">
-              <p>A*A*A*A* (Maths, Computer Science, Physics &amp; Chemistry, Further Maths)</p>
-              <div class="timeline-details">
-                <ul>
-                  <li>Graduated with Highest Honours with Committee Praise</li>
-                </ul>
-              </div>
-            </div>
-            <button class="timeline-toggle">Read More</button>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects-section">
-      <div class="section-header">
-        <h2 class="section-title">Projects</h2>
-        <div class="section-underline"></div>
-      </div>
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-index">02</span>
+          <h2>Projects</h2>
+        </header>
 
-      <div class="projects-filter">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="web">Web Development</button>
-        <button class="filter-btn" data-filter="mobile">Mobile</button>
-        <button class="filter-btn" data-filter="ai">AI &amp; Backend</button>
-        <button class="filter-btn" data-filter="game">Game Development</button>
-        <button class="filter-btn" data-filter="data">Data Analysis</button>
-      </div>
+        <div class="filters reveal" role="tablist">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="ai">AI &amp; Data</button>
+          <button class="filter" data-filter="web">Web</button>
+          <button class="filter" data-filter="mobile">Mobile</button>
+          <button class="filter" data-filter="game">Games</button>
+        </div>
 
-      <div class="projects-grid">
-        <!-- Carly AI (Shopify Sales Assistant) -->
-        <div class="project-card" data-category="web data ai">
-          <div class="project-img project-img--placeholder project-img--carly" role="img" aria-label="Carly AI — placeholder graphic">
-            <div class="project-placeholder-inner">
-              <i class="fas fa-robot project-placeholder-icon" aria-hidden="true"></i>
-              <span class="project-placeholder-title">Carly AI</span>
-              <span class="project-placeholder-sub">Shopify · RAG · pgvector</span>
+        <div class="projects-grid">
+          <!-- HCC research -->
+          <article class="project reveal" data-category="ai">
+            <div class="project-media placeholder">
+              <i class="fas fa-dna"></i>
+              <span>TCGA-LIHC · Survival analysis</span>
             </div>
-            <div class="project-overlay">
-              <div class="project-links">
-                <a href="#" class="project-details-btn" title="Project details"><i class="fas fa-info-circle"></i></a>
-              </div>
-            </div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Carly AI (Shopify Sales Assistant)</h3>
-            <p class="project-category">May 2026 – June 2026</p>
-            <div class="project-description">
+            <div class="project-body">
+              <p class="project-meta">Oct 2026 — Present · Final-year research, QMUL</p>
+              <h3>Multimodal ML for HCC Survival Prediction</h3>
               <ul>
-                <li>Designing a tenant-isolated RAG system with per-store embeddings, pgvector-based semantic search, and secure data separation across multiple Shopify shops.</li>
-                <li>Building a backend AI pipeline using FastAPI, async SQLAlchemy, and PostgreSQL, including embedding generation, retrieval workflows, and re-indexing jobs via background workers.</li>
-                <li>Integrating Shopify Admin GraphQL API and webhooks for real-time catalog ingestion, syncing product data into the retrieval system with OAuth-secured access.</li>
+                <li>Investigating whether adding gene-expression data to clinical data improves hepatocellular carcinoma survival prediction; the literature review identified a gap in censoring-aware comparisons against a clinical baseline on TCGA-LIHC.</li>
+                <li>Exploratory analysis of clinical and RNA-seq data (censoring, missingness, patient overlap) to design Cox PH and Random Survival Forest models, C-index/IBS evaluation and fusion experiments.</li>
               </ul>
+              <div class="tags"><span>Python</span><span>Cox PH</span><span>Random Survival Forests</span><span>RNA-seq</span></div>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- SquadFill Mobile App -->
-        <div class="project-card" data-category="web mobile">
-          <div class="project-img project-img--placeholder project-img--squadfill" role="img" aria-label="SquadFill — placeholder graphic">
-            <div class="project-placeholder-inner">
-              <i class="fas fa-users project-placeholder-icon" aria-hidden="true"></i>
-              <span class="project-placeholder-title">SquadFill</span>
-              <span class="project-placeholder-sub">React Native · Node · PostgreSQL</span>
+          <!-- Cartly AI -->
+          <article class="project reveal" data-category="ai web">
+            <div class="project-media placeholder">
+              <i class="fas fa-robot"></i>
+              <span>Shopify · RAG · pgvector</span>
             </div>
-            <div class="project-overlay">
-              <div class="project-links">
-                <a href="#" class="project-details-btn" title="Project details"><i class="fas fa-info-circle"></i></a>
-              </div>
-            </div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">SquadFill Mobile App</h3>
-            <p class="project-category">February 2026 – April 2026 · Uni group project</p>
-            <div class="project-description">
+            <div class="project-body">
+              <p class="project-meta">May 2026 — Jun 2026 · Individual project</p>
+              <h3>Cartly AI — Shopify Sales Assistant</h3>
               <ul>
-                <li>Built end-to-end authentication and account system: login, profile management, avatar upload, account deletion, and a 3-step registration flow using SMTP (Nodemailer), bcrypt hashing, and JWT session validation with token versioning.</li>
-                <li>Contributed to the backend with 27 REST API endpoints across auth, sports, and session domains, including 21 JWT-protected routes and 4 admin-only routes, supporting core application functionality and business logic.</li>
-                <li>Designed system architecture, selected the tech stack, and led environment setup using Node.js, React Native, PostgreSQL (Docker, Expo)—contributing to a Best Prototype award in the cohort.</li>
+                <li>Designed a tenant-isolated RAG system for multiple Shopify stores, with per-store embeddings, pgvector semantic search and secure data separation.</li>
+                <li>Architected a FastAPI / async SQLAlchemy backend for embedding generation, retrieval and automated re-indexing, ingesting catalogues in real time via the Shopify GraphQL API and webhooks with OAuth-secured access.</li>
               </ul>
+              <div class="tags"><span>FastAPI</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>pgvector</span><span>GraphQL</span></div>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- Tetris Project -->
-        <div class="project-card" data-category="game">
-          <div class="project-img">
-            <img src="images/about/projects/tetris.png" alt="Tetris" />
-            <div class="project-overlay">
+          <!-- SquadFill -->
+          <article class="project reveal" data-category="mobile web">
+            <div class="project-media placeholder">
+              <i class="fas fa-users"></i>
+              <span>React Native · Node · PostgreSQL</span>
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Feb 2026 — Apr 2026 · University group project</p>
+              <h3>SquadFill Mobile App</h3>
+              <ul>
+                <li>Built 27 REST API endpoints and the core authentication flows: secure 3-step registration, bcrypt password hashing, SMTP verification and JWT sessions with token versioning.</li>
+                <li>Prototype Award winner: ranked 1st of ~60 teams (400 students) in the Software Engineering module.</li>
+              </ul>
+              <div class="tags"><span>React Native</span><span>Node.js</span><span>PostgreSQL</span><span>Docker</span><span>JWT</span></div>
+            </div>
+          </article>
+
+          <!-- MoMetriX -->
+          <article class="project reveal" data-category="web ai">
+            <div class="project-media">
+              <img src="images/about/projects/mylogo.png" alt="MoMetriX DataHub" class="contain" />
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Dec 2024 — Dec 2025 · Individual project</p>
+              <h3>MoMetriX DataHub</h3>
+              <ul>
+                <li>Launched a multi-tenant SaaS sales-tracking platform adopted by a jewellery retail business, with RBAC restricting data visibility by store branch and reporting timeframe.</li>
+                <li>Built analytics workflows with Pandas, NumPy and Matplotlib delivering 5+ reports, and let employees record sales 3× faster than spreadsheets.</li>
+              </ul>
+              <div class="tags"><span>Flask</span><span>PostgreSQL</span><span>Pandas</span><span>Matplotlib</span></div>
               <div class="project-links">
-                <a href="https://github.com/MoArouni/Tetris-project" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="#" class="project-details-btn"><i class="fas fa-info-circle"></i></a>
+                <a href="https://github.com/MoArouni/MoMetriX-DataHub" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+                <a href="https://mometrix.co.uk" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Live</a>
               </div>
             </div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Tetris Enhancement</h3>
-            <p class="project-category">Open Source Project</p>
-            <div class="project-description">
-              <p>Basic Tetris implementation extended with a full menu system, options, settings, and refined gameplay. Built with OOP for clean structure and a focus on intuitive UX and responsive controls.</p>
-            </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- Horse Racing Simulator -->
-        <div class="project-card" data-category="game">
-          <div class="project-img">
-            <img src="images/about/projects/horse_racing.png" alt="Horse Racing Simulator" />
-            <div class="project-overlay">
+          <!-- Portfolio websites -->
+          <article class="project reveal" data-category="web">
+            <div class="project-media">
+              <img src="images/about/projects/Client_Portfolio.png" alt="Portfolio website screenshot" />
+            </div>
+            <div class="project-body">
+              <p class="project-meta">May 2025 — Jun 2025</p>
+              <h3>Portfolio Websites</h3>
+              <p>Two full-stack portfolio sites. One uses React, Node/Express and PostgreSQL, with a calendar booking system (Google Calendar API + OAuth 2.0), a blog with auth, likes and comments, and an admin dashboard. The other uses Flask and PostgreSQL with a blog, auth and comments.</p>
+              <div class="tags"><span>React</span><span>Express.js</span><span>Flask</span><span>PostgreSQL</span></div>
               <div class="project-links">
-                <a href="https://github.com/MoArouni/HorseRaceSimulator" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="#" class="project-details-btn"><i class="fas fa-info-circle"></i></a>
+                <a href="https://github.com/MoArouni/Client_Portfolio" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
               </div>
             </div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Horse Race Simulator with GUI (Swing)</h3>
-            <p class="project-category">March 2025 – April 2025</p>
-            <div class="project-description">
-              <p>A desktop game built with Java Swing: 20+ classes, 9 interactive panels, and a full betting system with CSV persistence, dynamic odds, and multiple track and weather conditions. Built to practice OOP, encapsulation, and event-driven design.</p>
-            </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- Data Tools Project -->
-        <div class="project-card" data-category="web data">
-          <div class="project-img">
-            <img src="images/about/projects/mylogo.png" alt="Data-tools" />
-            <div class="project-overlay">
+          <!-- Horse race simulator -->
+          <article class="project reveal" data-category="game">
+            <div class="project-media">
+              <img src="images/about/projects/horse_racing.png" alt="Horse Race Simulator screenshot" />
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Mar 2025 — Apr 2025</p>
+              <h3>Horse Race Simulator</h3>
+              <p>Java Swing desktop game: 20+ classes, 9 interactive panels and a betting system with CSV persistence, dynamic odds, and multiple track and weather conditions. Built to practise OOP, encapsulation and event-driven design.</p>
+              <div class="tags"><span>Java</span><span>Swing</span><span>OOP</span></div>
               <div class="project-links">
-                <a href="https://github.com/MoArouni/MoMetriX-DataHub" target="_blank" rel="noopener" title="Source on GitHub"><i class="fab fa-github"></i></a>
-                <a href="#" class="project-details-btn"><i class="fas fa-info-circle"></i></a>
+                <a href="https://github.com/MoArouni/HorseRaceSimulator" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
               </div>
             </div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">MoMetriX DataHub</h3>
-            <p class="project-category">December 2024 – Present</p>
-            <div class="project-description">
-              <p>SaaS sales-tracking platform built with Flask and PostgreSQL: RBAC, JWT, automated workflows (password resets, email verification, moderator invites), and 5+ dashboards for product, category, and store performance. Designed to replace spreadsheets and give teams 3× faster data entry and clear, data-driven insights.</p>
-              <a href="https://github.com/MoArouni/MoMetriX-DataHub" target="_blank" rel="noopener" style="color:#6e00ff;font-weight:500;">View on GitHub</a>
-              <span style="color:var(--text-secondary); margin:0 0.35rem;">·</span>
-              <a href="https://mometrix.co.uk" target="_blank" rel="noopener" style="color:#6e00ff;font-weight:500;">Live: mometrix.co.uk</a>
-            </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- Client Portfolio Website -->
-        <div class="project-card" data-category="web">
-          <div class="project-img">
-            <img src="images/about/projects/Client_Portfolio.png" alt="Client Portfolio" />
-            <div class="project-overlay">
+          <!-- Tetris -->
+          <article class="project reveal" data-category="game">
+            <div class="project-media">
+              <img src="images/about/projects/tetris.png" alt="Tetris screenshot" />
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Open-source contribution</p>
+              <h3>Tetris Enhancement</h3>
+              <p>Extended a basic Tetris implementation with a full menu system, options, settings and refined gameplay, structured with OOP and focused on responsive controls.</p>
               <div class="project-links">
-                <a href="https://github.com/MoArouni/Client_Portfolio" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="#" class="project-details-btn"><i class="fas fa-info-circle"></i></a>
+                <a href="https://github.com/MoArouni/Tetris-project" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
               </div>
             </div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Portfolio Websites</h3>
-            <p class="project-category">May 2025 – June 2025</p>
-            <div class="project-description">
-              <p>Two full-stack portfolio sites: one with React, Node/Express, and PostgreSQL—featuring a calendar-based booking system (Google Calendar API + OAuth 2.0), blog with auth, likes, comments, and an admin dashboard. The other uses Flask, HTML/CSS/JS, and PostgreSQL with blog, auth, and comments (no calendar). Both focus on clean UX and secure, scalable backends.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project Details Modal -->
-      <div class="modal-project" id="project-modal">
-        <div class="modal-project-content">
-          <span class="close-modal">&times;</span>
-          <div class="modal-body"><!-- Content injected via JS --></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills-section">
-      <div class="section-header">
-        <h2 class="section-title">Skills</h2>
-        <div class="section-underline"></div>
-      </div>
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-index">03</span>
+          <h2>Skills</h2>
+        </header>
 
-      <!-- Collapsible Legend Sidebar -->
-      <div class="skills-legend-toggle" onclick="toggleLegend()" title="Show/Hide Legend">
-        <i class="fas fa-info-circle"></i>
-      </div>
-      <div class="skills-legend-sidebar" id="skillsLegend">
-        <h3>Skill Legend</h3>
-        <div class="legend-section">
-          <h4>Proficiency Level</h4>
-          <div class="legend-item"><span style="font-size:1.2em;">🧠</span> Advanced</div>
-          <div class="legend-item"><span style="font-size:1.2em;">🛠️</span> Proficient</div>
-          <div class="legend-item"><span style="font-size:1.2em;">📘</span> Learning</div>
+        <div class="skills">
+          <div class="skill-row reveal">
+            <h3>Languages</h3>
+            <div class="tags lg"><span>Python</span><span>Java</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span><span>HTML / CSS</span></div>
+          </div>
+          <div class="skill-row reveal">
+            <h3>Backend</h3>
+            <div class="tags lg"><span>Node.js</span><span>Express.js</span><span>FastAPI</span><span>Flask</span><span>Spring Boot</span><span>Socket.io</span><span>REST APIs</span><span>GraphQL</span><span>Webhooks</span></div>
+          </div>
+          <div class="skill-row reveal">
+            <h3>Data &amp; ML</h3>
+            <div class="tags lg"><span>Pandas</span><span>NumPy</span><span>SciPy</span><span>Scikit-learn</span><span>Matplotlib</span><span>Seaborn</span><span>RAG</span><span>LLM APIs</span></div>
+          </div>
+          <div class="skill-row reveal">
+            <h3>Databases</h3>
+            <div class="tags lg"><span>PostgreSQL</span><span>pgvector</span><span>Prisma</span><span>SQLAlchemy</span></div>
+          </div>
+          <div class="skill-row reveal">
+            <h3>Frontend &amp; Mobile</h3>
+            <div class="tags lg"><span>React</span><span>React Native</span></div>
+          </div>
+          <div class="skill-row reveal">
+            <h3>Tooling &amp; Security</h3>
+            <div class="tags lg"><span>Docker</span><span>Git</span><span>OAuth2</span><span>JWT</span></div>
+          </div>
         </div>
-        <div class="legend-section">
-          <h4>Confidence Level</h4>
-          <div class="legend-item"><span class="dot blue"></span> Confident</div>
-          <div class="legend-item"><span class="dot green"></span> Learning Well</div>
-          <div class="legend-item"><span class="dot yellow"></span> Just Starting</div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-index">04</span>
+          <h2>Education</h2>
+        </header>
+
+        <div class="entries">
+          <article class="entry reveal">
+            <div class="entry-meta">
+              <span class="entry-date">2024 — 2027</span>
+              <span class="entry-place">London, UK</span>
+            </div>
+            <div class="entry-body">
+              <h3>BSc (Hons) Computer Science</h3>
+              <p class="entry-org">Queen Mary University of London</p>
+              <p>First Class Honours (80% average)</p>
+              <div class="entry-more" id="more-qmul">
+                <p class="entry-label">Selected modules</p>
+                <div class="tags">
+                  <span>Neural Networks &amp; Deep Learning</span><span>Data Mining</span><span>Computational Imaging</span><span>Software Engineering</span><span>Distributed Systems</span><span>Database Systems</span><span>IP &amp; Applications</span>
+                </div>
+              </div>
+              <button class="entry-toggle" aria-expanded="false" aria-controls="more-qmul">Read more</button>
+            </div>
+          </article>
+
+          <article class="entry reveal">
+            <div class="entry-meta">
+              <span class="entry-date">2017 — 2024</span>
+              <span class="entry-place">London, UK</span>
+            </div>
+            <div class="entry-body">
+              <h3>A-Levels: A*A*A*A*</h3>
+              <p class="entry-org">Lycée International de Londres Winston Churchill</p>
+              <p>Maths, Further Maths, Computer Science, Physics &amp; Chemistry. Graduated with Highest Honours and Committee Praise.</p>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="skills-tabs">
-        <div class="tabs-header">
-          <button class="tab-btn active" data-tab="frontend">Frontend</button>
-          <button class="tab-btn" data-tab="backend">Backend</button>
-          <button class="tab-btn" data-tab="frameworks">Frameworks & Libraries</button>
-          <button class="tab-btn" data-tab="tools">Tools & Platforms</button>
-          <button class="tab-btn" data-tab="soft">Soft Skills</button>
-        </div>
+    <!-- Achievements & Certifications -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-index">05</span>
+          <h2>Achievements</h2>
+        </header>
 
-        <div class="tabs-content">
-          <!-- Frontend Tab -->
-          <div class="tab-panel active" id="frontend-tab">
-            <div class="skills-grid">
-              <div class="skill-item">
-                <div class="skill-top">
-                  <span style="font-size:1.2em;">🧠</span>
-                  <span class="dot blue"></span>
-                </div>
-                <h3>HTML5</h3>
-                <div class="skill-bottom"><i class="fab fa-html5"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top">
-                  <span style="font-size:1.2em;">🧠</span>
-                  <span class="dot blue"></span>
-                </div>
-                <h3>CSS3</h3>
-                <div class="skill-bottom"><i class="fab fa-css3-alt"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top">
-                  <span style="font-size:1.2em;">🧠</span>
-                  <span class="dot blue"></span>
-                </div>
-                <h3>JavaScript</h3>
-                <div class="skill-bottom"><i class="fab fa-js"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top">
-                  <span style="font-size:1.2em;">🧠</span>
-                  <span class="dot blue"></span>
-                </div>
-                <h3>TypeScript</h3>
-                <div class="skill-bottom typescript-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%"><path fill="currentColor" d="M0 200V0h400v400H0"/><path fill="#ffffff" d="M87.7 200.7V217h52v148h36.9V217h52v-16c0-9 0-16.3-.4-16.5 0-.3-31.7-.4-70.2-.4l-70 .3v16.4l-.3-.1zM321.4 184c10.2 2.4 18 7 25 14.3 3.7 4 9.2 11 9.6 12.8 0 .6-17.3 12.3-27.8 18.8-.4.3-2-1.4-3.6-4-5.2-7.4-10.5-10.6-18.8-11.2-12-.8-20 5.5-20 16 0 3.2.6 5 1.8 7.6 2.7 5.5 7.7 8.8 23.2 15.6 28.6 12.3 41 20.4 48.5 32 8.5 13 10.4 33.4 4.7 48.7-6.4 16.7-22 28-44.3 31.7-7 1.2-23 1-30.5-.3-16-3-31.3-11-40.7-21.3-3.7-4-10.8-14.7-10.4-15.4l3.8-2.4 15-8.7 11.3-6.6 2.6 3.5c3.3 5.2 10.7 12.2 15 14.6 13 6.7 30.4 5.8 39-2 3.7-3.4 5.3-7 5.3-12 0-4.6-.7-6.7-3-10.2-3.2-4.4-9.6-8-27.6-16-20.7-8.8-29.5-14.4-37.7-23-4.7-5.2-9-13.3-11-20-1.5-5.8-2-20-.6-25.7 4.3-20 19.4-34 41-38 7-1.4 23.5-.8 30.4 1l-.2.2z"/></svg>
-                </div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
-                <h3>React.js</h3>
-                <div class="skill-bottom"><i class="fab fa-react"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
-                <h3>React Native</h3>
-                <div class="skill-bottom"><i class="fab fa-react"></i></div>
-              </div>
+        <ul class="list">
+          <li class="list-row reveal">
+            <span class="list-year">2026</span>
+            <span class="list-title">Prototype Award, Software Engineering module<small>Ranked 1st of ~60 teams / 400 students, QMUL</small></span>
+          </li>
+          <li class="list-row reveal">
+            <span class="list-year">Coaching</span>
+            <span class="list-title">Youth Football Coach, Little Tigers Academy<small>Structured technical training and mentorship</small></span>
+          </li>
+          <li class="list-row reveal">
+            <span class="list-year">FA</span>
+            <span class="list-title">Introduction to Football Coaching<small>The Football Association</small></span>
+            <a class="list-link" href="images/about/work/CoachingFootballLevel1.pdf" target="_blank" rel="noopener">Certificate <i class="fas fa-arrow-right"></i></a>
+          </li>
+          <li class="list-row reveal">
+            <span class="list-year">ABRSM</span>
+            <span class="list-title">Grade 8 Piano, Distinction<small>Over a decade of practice</small></span>
+          </li>
+          <li class="list-row reveal">
+            <span class="list-year">2023</span>
+            <span class="list-title">Data Analysis with Python<small>Online certification</small></span>
+            <a class="list-link" href="images/about/work/data-certificate.png" target="_blank" rel="noopener">Certificate <i class="fas fa-arrow-right"></i></a>
+          </li>
+          <li class="list-row reveal">
+            <span class="list-year">2023</span>
+            <span class="list-title">AI for Everyone<small>Online certification</small></span>
+            <a class="list-link" href="images/about/work/ai-certificate.png" target="_blank" rel="noopener">Certificate <i class="fas fa-arrow-right"></i></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Interests -->
+    <section id="interests" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-index">06</span>
+          <h2>Outside of code</h2>
+        </header>
+
+        <div class="interests">
+          <div class="interest reveal">
+            <span class="interest-icon"><i class="fas fa-chess-knight"></i></span>
+            <div>
+              <strong>Chess</strong>
+              <p>1900 Rated Rapid.</p>
+              <a class="interest-link" href="https://www.chess.com/member/moarouni" target="_blank" rel="noopener">Challenge me on Chess.com <i class="fas fa-arrow-right"></i></a>
             </div>
           </div>
-
-          <!-- Backend Tab -->
-          <div class="tab-panel" id="backend-tab">
-            <div class="skills-grid">
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
-                <h3>Java</h3>
-                <div class="skill-bottom"><i class="fab fa-java"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
-                <h3>Python</h3>
-                <div class="skill-bottom"><i class="fab fa-python"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
-                <h3>Node.js</h3>
-                <div class="skill-bottom"><i class="fab fa-node-js"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div>
-                <h3>PHP</h3>
-                <div class="skill-bottom"><i class="fab fa-php"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
-                <h3>Express.js</h3>
-                <div class="skill-bottom"><i class="fab fa-node-js"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot green"></span></div>
-                <h3>Swift</h3>
-                <div class="skill-bottom"><i class="fab fa-apple"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
-                <h3>SQL</h3>
-                <div class="skill-bottom"><i class="fas fa-database"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
-                <h3>Object-Oriented Programming</h3>
-                <div class="skill-bottom"><i class="fas fa-cube"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
-                <h3>Data Structures &amp; Algorithms</h3>
-                <div class="skill-bottom"><i class="fas fa-project-diagram"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
-                <h3>Database Management</h3>
-                <div class="skill-bottom"><i class="fas fa-database"></i></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Frameworks & Libraries Tab -->
-          <div class="tab-panel" id="frameworks-tab">
-            <div class="skills-grid">
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
-                <h3>Flask</h3>
-                <div class="skill-bottom"><i class="fab fa-python"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
-                <h3>FastAPI</h3>
-                <div class="skill-bottom"><i class="fab fa-python"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot green"></span></div>
-                <h3>Django</h3>
-                <div class="skill-bottom"><i class="fab fa-python"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div>
-                <h3>SQLAlchemy</h3>
-                <div class="skill-bottom"><i class="fas fa-database"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div>
-                <h3>Jinja2</h3>
-                <div class="skill-bottom"><i class="fas fa-code"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div>
-                <h3>Java Swing</h3>
-                <div class="skill-bottom"><i class="fab fa-java"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div>
-                <h3>Pygame</h3>
-                <div class="skill-bottom"><i class="fas fa-gamepad"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div>
-                <h3>Prisma ORM</h3>
-                <div class="skill-bottom"><i class="fas fa-database"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot green"></span></div>
-                <h3>JUnit</h3>
-                <div class="skill-bottom"><i class="fas fa-vial"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div>
-                <h3>Pandas</h3>
-                <div class="skill-bottom"><i class="fas fa-database"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">📘</span><span class="dot green"></span></div>
-                <h3>Scikit-learn</h3>
-                <div class="skill-bottom"><i class="fas fa-robot"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div>
-                <h3>Matplotlib</h3>
-                <div class="skill-bottom"><i class="fas fa-chart-bar"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div>
-                <h3>Seaborn</h3>
-                <div class="skill-bottom"><i class="fas fa-water"></i></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div>
-                <h3>Chart.js</h3>
-                <div class="skill-bottom"><i class="fas fa-chart-pie"></i></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tools & Platforms Tab -->
-          <div class="tab-panel" id="tools-tab">
-            <div class="skills-grid">
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Git / Version Control</h3><div class="skill-bottom"><i class="fab fa-git-alt"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Docker</h3><div class="skill-bottom"><i class="fab fa-docker"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>PostgreSQL</h3><div class="skill-bottom"><i class="fas fa-database"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>pgvector</h3><div class="skill-bottom"><i class="fas fa-vector-square"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>PGadmin</h3><div class="skill-bottom"><i class="fas fa-database"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>MySQL</h3><div class="skill-bottom"><i class="fas fa-database"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>phpMyAdmin</h3><div class="skill-bottom"><i class="fas fa-database"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Oracle DB</h3><div class="skill-bottom"><i class="fas fa-database"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>JWT</h3><div class="skill-bottom"><i class="fas fa-lock"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>OAuth2</h3><div class="skill-bottom"><i class="fas fa-user-shield"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Shopify Admin GraphQL</h3><div class="skill-bottom"><i class="fas fa-shopping-bag"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Webhooks</h3><div class="skill-bottom"><i class="fas fa-bolt"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>LLM APIs</h3><div class="skill-bottom"><i class="fas fa-robot"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot green"></span></div><h3>Mailgun API</h3><div class="skill-bottom"><i class="fas fa-envelope"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>RESTful APIs / JSON</h3><div class="skill-bottom"><i class="fas fa-code"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Render</h3><div class="skill-bottom"><i class="fas fa-server"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Railway</h3><div class="skill-bottom"><i class="fas fa-train"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Ngrok (testing)</h3><div class="skill-bottom"><i class="fas fa-link"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Neon Postgres</h3><div class="skill-bottom"><i class="fas fa-database"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Google Cloud API</h3><div class="skill-bottom"><i class="fab fa-google"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>CloudFlare</h3><div class="skill-bottom"><i class="fas fa-cloud"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Google Search Console</h3><div class="skill-bottom"><i class="fab fa-google"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Linux</h3><div class="skill-bottom"><i class="fas fa-terminal"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Agile SDLC</h3><div class="skill-bottom"><i class="fas fa-project-diagram"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot green"></span></div><h3>IntelliJ</h3><div class="skill-bottom"><i class="fas fa-laptop-code"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Visual Paradigm</h3><div class="skill-bottom"><i class="fas fa-project-diagram"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>UML</h3><div class="skill-bottom"><i class="fas fa-sitemap"></i></div></div>
-            </div>
-          </div>
-
-          <!-- Soft Skills Tab -->
-          <div class="tab-panel" id="soft-tab">
-            <div class="skills-grid">
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Problem Solving</h3><div class="skill-bottom"><i class="fas fa-puzzle-piece"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Critical Thinking</h3><div class="skill-bottom"><i class="fas fa-brain"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🛠️</span><span class="dot blue"></span></div><h3>Time Management</h3><div class="skill-bottom"><i class="fas fa-clock"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Leadership</h3><div class="skill-bottom"><i class="fas fa-users"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Teamwork</h3><div class="skill-bottom"><i class="fas fa-user-friends"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Communication</h3><div class="skill-bottom"><i class="fas fa-comments"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Adaptability</h3><div class="skill-bottom"><i class="fas fa-sync-alt"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Teaching &amp; Mentoring</h3><div class="skill-bottom"><i class="fas fa-chalkboard-teacher"></i></div></div>
-              <div class="skill-item"><div class="skill-top"><span style="font-size:1.2em;">🧠</span><span class="dot blue"></span></div><h3>Accountability</h3><div class="skill-bottom"><i class="fas fa-tasks"></i></div></div>
+          <div class="interest reveal">
+            <span class="interest-icon"><i class="fas fa-music"></i></span>
+            <div>
+              <strong>Piano</strong>
+              <p>ABRSM Grade 8 with Distinction.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Certifications Section -->
-    <section id="certifications" class="certifications-section">
-      <div class="section-header">
-        <h2 class="section-title">Certifications</h2>
-        <div class="section-underline"></div>
-      </div>
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div class="contact-intro reveal">
+          <header class="section-head">
+            <span class="section-index">07</span>
+            <h2>Get in touch</h2>
+          </header>
+          <p>Questions about my work, a role, or a collaboration? Send a message or reach me directly.</p>
+          <ul class="contact-links">
+            <li><a href="mailto:mohamadarouni5@gmail.com"><i class="far fa-envelope"></i> mohamadarouni5@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/mohamad-arouni/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> linkedin.com/in/mohamad-arouni</a></li>
+            <li><a href="https://github.com/MoArouni" target="_blank" rel="noopener"><i class="fab fa-github"></i> github.com/MoArouni</a></li>
+          </ul>
+        </div>
 
-      <div class="certifications-grid">
-        <div class="flip-card">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <img src="images/about/work/data-certificate.png" alt="Data Analysis with Python" />
+        <form id="contactForm" class="contact-form reveal" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="contact-name">Name</label>
+              <input type="text" id="contact-name" name="name" required autocomplete="name" />
+              <span class="validation-message" aria-live="polite"></span>
             </div>
-            <div class="flip-card-back">
-              <h3>Data Analysis with Python</h3>
-              <p>Comprehensive course covering Python libraries for data analysis including NumPy, Pandas, Matplotlib, and Seaborn.</p>
-              <div class="card-details">
-                <span class="card-badge">Python</span>
-                <span class="card-badge">Data Science</span>
-                <span class="card-badge">Predictions and Machine Learning</span>
-                <span class="card-badge">August 2023</span>
-              </div>
+            <div class="field">
+              <label for="contact-email">Email</label>
+              <input type="email" id="contact-email" name="email" required autocomplete="email" />
+              <span class="validation-message" aria-live="polite"></span>
             </div>
           </div>
-        </div>
-
-        <div class="flip-card">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <img src="images/about/work/web-certificate.png" alt="Introduction to Web Development" />
-            </div>
-            <div class="flip-card-back">
-              <h3>Web Development</h3>
-              <p>Course covering HTML, CSS, JavaScript, and modern web development practices including responsive design and accessibility.</p>
-              <div class="card-details">
-                <span class="card-badge">HTML/CSS</span>
-                <span class="card-badge">JavaScript</span>
-                <span class="card-badge">August 2023</span>
-              </div>
-            </div>
+          <div class="field">
+            <label for="contact-subject">Subject</label>
+            <input type="text" id="contact-subject" name="subject" required />
+            <span class="validation-message" aria-live="polite"></span>
           </div>
-        </div>
-
-        <div class="flip-card">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <img src="images/about/work/ai-certificate.png" alt="AI for Everyone" />
-            </div>
-            <div class="flip-card-back">
-              <h3>AI for Everyone</h3>
-              <p>Introduction to artificial intelligence concepts, machine learning fundamentals, and practical applications of AI in business.</p>
-              <div class="card-details">
-                <span class="card-badge">AI</span>
-                <span class="card-badge">Machine Learning</span>
-                <span class="card-badge">August 2023</span>
-              </div>
-            </div>
+          <div class="field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" required></textarea>
+            <span class="validation-message" aria-live="polite"></span>
           </div>
-        </div>
-
-        <div class="flip-card">
-          <div class="flip-card-inner">
-            <div class="flip-card-front cert-fa-front">
-              <div class="cert-fa-front-inner">
-                <i class="fas fa-certificate cert-fa-icon" aria-hidden="true"></i>
-                <p class="cert-fa-kicker">The FA</p>
-                <h4 class="cert-fa-heading">Introduction to Football Coaching</h4>
-                <p class="cert-fa-hint">Hover to read more</p>
-              </div>
-            </div>
-            <div class="flip-card-back">
-              <h3>Introduction to Football Coaching (FA)</h3>
-              <p>I have been coaching football, developing leadership, communication, and teaching skills—helping children grow as footballers while also nurturing transferable habits such as listening, concentration, and discipline.</p>
-              <p><a href="images/about/work/CoachingFootballLevel1.pdf" target="_blank" rel="noopener" class="cert-pdf-link">Open certificate (PDF)</a></p>
-              <div class="card-details">
-                <span class="card-badge">The FA</span>
-                <span class="card-badge">Coaching</span>
-                <span class="card-badge">Youth development</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interests Section -->
-    <section id="interests" class="interests-section">
-      <div class="section-header">
-        <h2 class="section-title">Interests</h2>
-        <div class="section-underline"></div>
-      </div>
-
-      <div class="interests-grid">
-        <div class="flip-card">
-          <div class="flip-card-inner">
-            <div class="flip-card-front"><img src="images/about/hobbies/chess.jpg" alt="Chess" /></div>
-            <div class="flip-card-back"><h3>Chess</h3><p>Chess was a casual pastime for me as a kid, but as I grew older, I developed an admiration for its strategy and became really good at it.</p><div class="card-details"><span class="card-badge">1800 rating</span><span class="card-badge">Critical thinking</span><span class="card-badge">Strategy</span></div></div>
-          </div>
-        </div>
-        <div class="flip-card">
-          <div class="flip-card-inner">
-            <div class="flip-card-front"><img src="images/about/hobbies/swimming.jpg" alt="Swimming" /></div>
-            <div class="flip-card-back"><h3>Swimming</h3><p>Competed at national level 4 times, starting at age five. Went to nationals in 2012, 2013, 2014, 2017.</p><div class="card-details"><span class="card-badge">National competitor</span><span class="card-badge">Discipline</span><span class="card-badge">Leadership</span></div></div>
-          </div>
-        </div>
-        <div class="flip-card">
-          <div class="flip-card-inner">
-            <div class="flip-card-front"><img src="images/about/hobbies/piano.jpg" alt="Piano" /></div>
-            <div class="flip-card-back"><h3>Piano</h3><p>With over a decade of practice, I achieved a distinction in my grade 8 ABRSM piano performance exam.</p><div class="card-details"><span class="card-badge">ABRSM Grade 8</span><span class="card-badge">Concentration</span><span class="card-badge">Discipline</span></div></div>
-          </div>
-        </div>
-        <div class="flip-card">
-          <div class="flip-card-inner">
-            <div class="flip-card-front"><img src="images/about/hobbies/football.jpg" alt="Football" /></div>
-            <div class="flip-card-back"><h3>Football</h3><p>Swimming is where I really excelled in sports, but football was always my true passion.</p><div class="card-details"><span class="card-badge">Teamwork</span><span class="card-badge">Communication</span><span class="card-badge">Leadership</span></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-      <div class="section-header">
-        <h2 class="section-title">Contact Me</h2>
-        <div class="section-underline"></div>
-      </div>
-
-      <div class="contact-container">
-        <div class="contact-form-container">
-          <form id="contactForm" class="contact-form" novalidate>
-            <div class="form-group">
-              <div class="form-field">
-                <input type="text" id="contact-name" name="name" required placeholder=" " />
-                <label for="contact-name">Name</label>
-                <div class="form-field-bar"></div>
-                <br /><br />
-                <span class="validation-message" aria-live="polite"></span>
-              </div>
-
-              <div class="form-field">
-                <input type="email" id="contact-email" name="email" required placeholder=" " />
-                <label for="contact-email">Email</label>
-                <div class="form-field-bar"></div>
-                <span class="validation-message" aria-live="polite"></span>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <div class="form-field">
-                <input type="text" id="contact-subject" name="subject" required placeholder=" " />
-                <label for="contact-subject">Subject</label>
-                <div class="form-field-bar"></div>
-                <span class="validation-message" aria-live="polite"></span>
-              </div>
-
-              <div class="form-field">
-                <input type="text" id="contact-phone" name="phone" required placeholder=" " />
-                <label for="contact-phone">Phone</label>
-                <div class="form-field-bar"></div>
-                <span class="validation-message" aria-live="polite"></span>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <div class="form-field">
-                <input type="text" id="contact-message" name="message" required placeholder=" " />
-                <label for="contact-message">Message</label>
-                <div class="form-field-bar"></div>
-                <span class="validation-message" aria-live="polite"></span>
-              </div>
-            </div>
-
-            <div id="contactFormStatus" class="form-status-message hidden"></div>
-
-            <button type="submit" class="btn btn-primary submit-btn">
-              <span>Send Message</span>
-              <i class="fas fa-paper-plane"></i>
-            </button>
-          </form>
-        </div>
+          <div id="contactFormStatus" class="form-status" hidden></div>
+          <button type="submit" class="btn btn-solid">Send message <i class="fas fa-paper-plane"></i></button>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-content">
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year"></span> Mohamad Arouni</p>
       <div class="footer-socials">
-        <a href="https://x.com/mo_arouni" target="_blank"><i class="fab fa-twitter"></i></a>
-        <a href="https://www.instagram.com/mohamad_arouni/" target="_blank"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/mohamad-arouni-578168293/" target="_blank"><i class="fab fa-linkedin"></i></a>
-        <a href="https://github.com/MoArouni" target="_blank"><i class="fab fa-github"></i></a>
-      </div>
-      <div class="footer-info">
-        <p>Phone: +44 7484239767</p>
-        <p>Email: mohamadarouni5@gmail.com</p>
-        <p>Location: Greater London, UK</p>
-        <p>&copy; <span id="current-year"></span> Mohamad Arouni. All rights reserved.</p>
+        <a href="https://www.linkedin.com/in/mohamad-arouni/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/MoArouni" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://x.com/mo_arouni" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.instagram.com/mohamad_arouni/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
       </div>
     </div>
   </footer>
 
-  <!-- Vendor and app scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-  <script src="js/particles-config.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/toggle_darkmode.js"></script>
-
-  
-
-  
-  <script>
-    // Make sure particles.js is properly initialized
-    document.addEventListener('DOMContentLoaded', function() {
-        if (typeof particlesJS !== 'undefined') {
-            console.log('Particles.js loaded successfully');
-        } else {
-            console.error('Particles.js not loaded');
-        }
-    });
-
-    // Simple one-time progress bar animation
-    document.addEventListener('DOMContentLoaded', function() {
-        const skillItems = document.querySelectorAll('.skill-item');
-        let hasAnimated = false; // Track animation state
-        
-        // Function to animate the skill bars
-        function animateSkillBars() {
-            if (hasAnimated) return; // Skip if already animated
-            
-            const skillsSection = document.getElementById('skills');
-            if (!skillsSection) return;
-            
-            const rect = skillsSection.getBoundingClientRect();
-            const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
-            
-            if (isVisible) {
-                hasAnimated = true; // Set animation state
-        
-                // Animate each skill bar
-                skillItems.forEach((item, index) => {
-                    setTimeout(() => {
-                        const progressBar = item.querySelector('.skill-progress');
-                        if (!progressBar) return; // Skip if no progress bar found
-                        
-                        const percentEl = item.querySelector('.skill-percentage');
-                        const targetWidth = progressBar.getAttribute('data-width') || '0%';
-                        
-                        // Add animation class
-                        progressBar.classList.add('animate-progress');
-                        progressBar.style.width = targetWidth;
-                        
-                        // Show percentage if element exists
-                        if (percentEl) {
-                            percentEl.style.opacity = "1";
-                        }
-                    }, index * 25);
-                });
-            }
-        }
-        
-        // Check on scroll
-        window.addEventListener('scroll', animateSkillBars);
-
-        // Check immediately in case skills section is already visible
-        animateSkillBars();
-    });
-
-    // Toggle function for the skills legend sidebar
-    function toggleLegend() {
-        const legend = document.getElementById('skillsLegend');
-        legend.classList.toggle('active');
-    }
-
-    // Contact form validation and submission
-    document.addEventListener('DOMContentLoaded', function() {
-        const contactForm = document.getElementById('contactForm');
-        const nameInput = document.getElementById('contact-name');
-        const emailInput = document.getElementById('contact-email');
-        const subjectInput = document.getElementById('contact-subject');
-        const phoneInput = document.getElementById('contact-phone');
-        const messageInput = document.getElementById('contact-message');
-        const formStatus = document.getElementById('contactFormStatus');
-        
-        if (!contactForm) return;
-        
-        // Show validation error
-        function showError(input, message) {
-            const field = input.closest('.form-field');
-            field.classList.add('error');
-            field.classList.remove('success');
-            const validationMessage = field.querySelector('.validation-message');
-            validationMessage.textContent = message;
-            validationMessage.style.display = 'block';
-        }
-        
-        // Show validation success
-        function showSuccess(input) {
-            const field = input.closest('.form-field');
-            field.classList.remove('error');
-            field.classList.add('success');
-            const validationMessage = field.querySelector('.validation-message');
-            validationMessage.textContent = '';
-            validationMessage.style.display = 'none';
-        }
-        
-        // Clear all validation states
-        function clearValidation() {
-            const fields = document.querySelectorAll('.form-field');
-            fields.forEach(field => {
-                field.classList.remove('error', 'success');
-                const validationMessage = field.querySelector('.validation-message');
-                if (validationMessage) {
-                    validationMessage.textContent = '';
-                    validationMessage.style.display = 'none';
-                }
-            });
-            formStatus.classList.add('hidden');
-        }
-        
-        // Validate email format
-        function isValidEmail(email) {
-            const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-            return re.test(String(email).toLowerCase());
-        }
-        
-        // Validate phone number format
-        function isValidPhone(phone) {
-            const re = /^[\d\s\-\+\(\)]{7,20}$/;
-            return re.test(phone);
-        }
-        
-        // Form submission handling
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            clearValidation();
-            
-            let isValid = true;
-            
-            // Name validation
-            if (nameInput.value.trim() === '') {
-                showError(nameInput, 'Name is required');
-                isValid = false;
-            } else if (nameInput.value.trim().length < 2) {
-                showError(nameInput, 'Name must be at least 2 characters');
-                isValid = false;
-            } else {
-                showSuccess(nameInput);
-            }
-            
-            // Email validation
-            if (emailInput.value.trim() === '') {
-                showError(emailInput, 'Email is required');
-                isValid = false;
-            } else if (!isValidEmail(emailInput.value.trim())) {
-                showError(emailInput, 'Please enter a valid email address');
-                isValid = false;
-            } else {
-                showSuccess(emailInput);
-            }
-            
-            // Subject validation
-            if (subjectInput.value.trim() === '') {
-                showError(subjectInput, 'Subject is required');
-                isValid = false;
-            } else if (subjectInput.value.trim().length < 3) {
-                showError(subjectInput, 'Subject must be at least 3 characters');
-                isValid = false;
-            } else {
-                showSuccess(subjectInput);
-            }
-            
-            // Phone validation
-            if (phoneInput.value.trim() === '') {
-                showError(phoneInput, 'Phone number is required');
-                isValid = false;
-            } else if (!isValidPhone(phoneInput.value.trim())) {
-                showError(phoneInput, 'Please enter a valid phone number');
-                isValid = false;
-            } else {
-                showSuccess(phoneInput);
-            }
-            
-            // Message validation
-            if (messageInput.value.trim() === '') {
-                showError(messageInput, 'Message is required');
-                isValid = false;
-            } else if (messageInput.value.trim().length < 10) {
-                showError(messageInput, 'Message must be at least 10 characters');
-                isValid = false;
-            } else {
-                showSuccess(messageInput);
-            }
-            
-            if (isValid) {
-                // Send the form data to a server-side route instead
-                const formData = new FormData(contactForm);
-                
-                // Fall back to Formspree as a secure way to handle form submissions
-                // In a real app, you'd have your own API endpoint to handle this
-                fetch('https://formspree.io/f/mldgykon', {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                })
-                .then(response => {
-                    if (response.ok) {
-                        // Show success message
-                        formStatus.textContent = 'Your message has been sent successfully! I will contact you soon.';
-                        formStatus.className = 'form-status-message success';
-                        formStatus.classList.remove('hidden');
-                        
-                        // Reset the form
-                        contactForm.reset();
-                        
-                        // Remove success styling after a few seconds
-                        setTimeout(() => {
-                            clearValidation();
-                        }, 5000);
-                    } else {
-                        // Show error message
-                        formStatus.textContent = 'There was a problem sending your message. Please try again.';
-                        formStatus.className = 'form-status-message error';
-                        formStatus.classList.remove('hidden');
-                    }
-                })
-                .catch(error => {
-                    formStatus.textContent = 'There was a problem sending your message. Please try again.';
-                    formStatus.className = 'form-status-message error';
-                    formStatus.classList.remove('hidden');
-                });
-            }
-        });
-        
-        // Real-time validation for input fields
-        const inputs = [nameInput, emailInput, subjectInput, phoneInput, messageInput];
-        
-        inputs.forEach(input => {
-            // Validate on blur (when user leaves the field)
-            input.addEventListener('blur', function() {
-                // Skip validation if the field is empty and user hasn't interacted yet
-                if (this.value.trim() === '' && !this.classList.contains('interacted')) {
-                    return;
-                }
-                
-                this.classList.add('interacted');
-                
-                switch(this.id) {
-                    case 'contact-name':
-                        if (this.value.trim() === '') {
-                            showError(this, 'Name is required');
-                        } else if (this.value.trim().length < 2) {
-                            showError(this, 'Name must be at least 2 characters');
-                        } else {
-                            showSuccess(this);
-                        }
-                        break;
-                        
-                    case 'contact-email':
-                        if (this.value.trim() === '') {
-                            showError(this, 'Email is required');
-                        } else if (!isValidEmail(this.value.trim())) {
-                            showError(this, 'Please enter a valid email address');
-                        } else {
-                            showSuccess(this);
-                        }
-                        break;
-                        
-                    case 'contact-subject':
-                        if (this.value.trim() === '') {
-                            showError(this, 'Subject is required');
-                        } else if (this.value.trim().length < 3) {
-                            showError(this, 'Subject must be at least 3 characters');
-                        } else {
-                            showSuccess(this);
-                        }
-                        break;
-                        
-                    case 'contact-phone':
-                        if (this.value.trim() === '') {
-                            showError(this, 'Phone number is required');
-                        } else if (!isValidPhone(this.value.trim())) {
-                            showError(this, 'Please enter a valid phone number');
-                        } else {
-                            showSuccess(this);
-                        }
-                        break;
-                        
-                    case 'contact-message':
-                        if (this.value.trim() === '') {
-                            showError(this, 'Message is required');
-                        } else if (this.value.trim().length < 10) {
-                            showError(this, 'Message must be at least 10 characters');
-                        } else {
-                            showSuccess(this);
-                        }
-                        break;
-                }
-            });
-            
-            // Clear error on input
-            input.addEventListener('input', function() {
-                const field = this.closest('.form-field');
-                field.classList.remove('error');
-                const validationMessage = field.querySelector('.validation-message');
-                validationMessage.textContent = '';
-                validationMessage.style.display = 'none';
-            });
-        });
-    });
-  </script>
+  <script src="js/site.js"></script>
 </body>
 </html>
-
-
